@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Texting Like a Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 80px 20px 60px;
+            background: linear-gradient(180deg, #000000 0%, #1a1a1a 100%);
+        }
+
+        .badge {
+            display: inline-block;
+            background: #dc2626;
+            color: white;
+            padding: 10px 30px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #cccccc;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .tagline {
+            font-size: 1.3em;
+            color: #dc2626;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        .stats-section {
+            background: #1a1a1a;
+            padding: 60px 20px;
+            margin: 40px 0;
+        }
+
+        .stats-intro {
+            text-align: center;
+            font-size: 1.4em;
+            font-style: italic;
+            margin-bottom: 50px;
+            color: #e5e5e5;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .stat-card {
+            background: #2d2d2d;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 4em;
+            font-weight: 800;
+            color: #dc2626;
+            margin-bottom: 15px;
+        }
+
+        .stat-text {
+            font-size: 1.1em;
+            color: #cccccc;
+        }
+
+        .intro-text {
+            text-align: center;
+            font-size: 1.2em;
+            color: #e5e5e5;
+            margin: 40px auto;
+            max-width: 900px;
+            line-height: 1.8;
+        }
+
+        .principles-section {
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 60px;
+            color: #ffffff;
+        }
+
+        .section-title span {
+            color: #dc2626;
+        }
+
+        .principle {
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 40px;
+            border-left: 5px solid #dc2626;
+            transition: all 0.3s ease;
+        }
+
+        .principle:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 40px rgba(220, 38, 38, 0.2);
+        }
+
+        .principle-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .principle-number {
+            background: #dc2626;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            font-weight: 800;
+            margin-right: 25px;
+            flex-shrink: 0;
+        }
+
+        .principle h2 {
+            font-size: 1.8em;
+            color: #ffffff;
+        }
+
+        .principle-content {
+            font-size: 1.1em;
+            color: #cccccc;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .text-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .weak-text, .strong-text {
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .weak-text {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid #ef4444;
+        }
+
+        .strong-text {
+            background: rgba(34, 197, 94, 0.1);
+            border-left: 4px solid #22c55e;
+        }
+
+        .text-title {
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .weak-text .text-title {
+            color: #ef4444;
+        }
+
+        .strong-text .text-title {
+            color: #22c55e;
+        }
+
+        .message-bubble {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 18px;
+            border-radius: 18px;
+            margin: 10px 0;
+            display: inline-block;
+            max-width: 90%;
+            color: #ffffff;
+            font-size: 1em;
+        }
+
+        .message-weak {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .message-strong {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .example-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+
+        .example-title {
+            color: #dc2626;
+            font-weight: 700;
+            font-size: 1.15em;
+            margin-bottom: 20px;
+        }
+
+        .convo-thread {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        .convo-label {
+            color: #dc2626;
+            font-weight: 600;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .msg-row {
+            display: flex;
+            margin: 8px 0;
+        }
+
+        .msg-row.you {
+            justify-content: flex-end;
+        }
+
+        .msg-row.her {
+            justify-content: flex-start;
+        }
+
+        .msg {
+            padding: 10px 16px;
+            border-radius: 18px;
+            max-width: 75%;
+            font-size: 0.95em;
+        }
+
+        .msg-row.you .msg {
+            background: #dc2626;
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .msg-row.her .msg {
+            background: #3a3a3a;
+            color: #e5e5e5;
+            border-bottom-left-radius: 4px;
+        }
+
+        .convo-analysis {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(220, 38, 38, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid #dc2626;
+        }
+
+        .analysis-label {
+            color: #dc2626;
+            font-weight: 600;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+
+        .analysis-text {
+            color: #e5e5e5;
+            font-size: 0.95em;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .rule-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 3px solid #dc2626;
+        }
+
+        .rule-icon {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .rule-label {
+            color: #dc2626;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 1em;
+        }
+
+        .rule-text {
+            color: #cccccc;
+            font-size: 0.95em;
+        }
+
+        .warning-box {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid #ef4444;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .warning-title {
+            color: #ef4444;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .warning-list {
+            list-style: none;
+        }
+
+        .warning-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #e5e5e5;
+        }
+
+        .warning-list li:before {
+            content: "✗";
+            color: #ef4444;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .mantra-box {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            padding: 25px 30px;
+            border-radius: 10px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .mantra-text {
+            color: white;
+            font-size: 1.25em;
+            font-weight: 700;
+            font-style: italic;
+        }
+
+        .key-insight {
+            background: #dc2626;
+            color: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            margin-top: 25px;
+            font-weight: 600;
+            font-size: 1.05em;
+        }
+
+        .template-box {
+            background: rgba(34, 197, 94, 0.1);
+            border-left: 4px solid #22c55e;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+
+        .template-title {
+            color: #22c55e;
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .template-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 12px 0;
+        }
+
+        .template-label {
+            color: #22c55e;
+            font-weight: 600;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+
+        .template-text {
+            color: #ffffff;
+            font-style: italic;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            background: #000000;
+        }
+
+        .final-message {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #dc2626;
+            margin-bottom: 20px;
+        }
+
+        .footer-text {
+            font-size: 1.1em;
+            color: #cccccc;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .subtitle {
+                font-size: 1.2em;
+            }
+
+            .principle {
+                padding: 30px;
+            }
+
+            .stat-number {
+                font-size: 3em;
+            }
+
+            .text-comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .principle-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .principle-number {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="badge">TEXTING MASTERY</div>
+        <h1>Text Like a Pro</h1>
+        <p class="subtitle">4 Core Principles That Make Every Message Count</p>
+        <p class="tagline">Less Is More. Intent Is Everything.</p>
+    </header>
+
+    <section class="stats-section">
+        <div class="container">
+            <p class="stats-intro">What if your texts made her smile, anticipate, and count down to seeing you?</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">4</div>
+                    <div class="stat-text">Core principles for magnetic texting</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">80%</div>
+                    <div class="stat-text">Of men kill attraction through text</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1</div>
+                    <div class="stat-text">Primary goal: get her in person</div>
+                </div>
+            </div>
+
+            <p class="intro-text">
+                Texting is where most men destroy attraction. They over-text, under-deliver, and turn what should be a bridge to real connection into a graveyard of dead conversations. Pro-level texting isn't about tricks or perfect timing—it's about understanding what texting is FOR and executing with confidence. These four principles will transform your text game from attraction-killer to anticipation-builder.
+            </p>
+        </div>
+    </section>
+
+    <section class="principles-section">
+        <div class="container">
+            <h2 class="section-title">The <span>4 Principles</span> of Pro Texting</h2>
+
+            <div class="principle">
+                <div class="principle-header">
+                    <div class="principle-number">1</div>
+                    <h2>Text to Set Up Dates—Not to Build Relationships</h2>
+                </div>
+                <div class="principle-content">
+                    <p>Here's the truth most men don't understand: texting is logistics, not connection. Real attraction happens in person—eye contact, body language, physical presence, shared experiences. Texting is simply the bridge to get there. When you try to build the relationship through text, you waste connection that should happen face-to-face.</p>
+                    
+                    <p>Every message should move toward one goal: getting her in front of you. Banter is fine. Playfulness keeps things warm. But extended texting conversations without plans are just you entertaining her while she waits for someone else to ask her out.</p>
+                </div>
+
+                <div class="text-comparison">
+                    <div class="weak-text">
+                        <div class="text-title">✗ TEXTING TO "CONNECT"</div>
+                        <div class="message-bubble message-weak">Hey! How was your day?</div>
+                        <div class="message-bubble message-weak">What are you up to tonight?</div>
+                        <div class="message-bubble message-weak">Omg that's so funny haha</div>
+                        <div class="message-bubble message-weak">Tell me more about that!</div>
+                        <div class="message-bubble message-weak">I wish I could see you</div>
+                        <p style="color: #ef4444; margin-top: 15px; font-size: 0.9em;">→ Days of texting, no date planned, attraction dying</p>
+                    </div>
+                    <div class="strong-text">
+                        <div class="text-title">✓ TEXTING WITH PURPOSE</div>
+                        <div class="message-bubble message-strong">Hey trouble. Thursday, 8pm, that wine bar on 5th. You in?</div>
+                        <p style="color: #22c55e; margin-top: 15px; font-size: 0.9em;">→ Direct, confident, moves toward in-person</p>
+                        <div class="message-bubble message-strong" style="margin-top: 20px;">Had fun Saturday. Round 2 this week—I'm thinking Wednesday.</div>
+                        <p style="color: #22c55e; margin-top: 15px; font-size: 0.9em;">→ Maintains momentum, proposes next meetup</p>
+                    </div>
+                </div>
+
+                <div class="rules-grid">
+                    <div class="rule-card">
+                        <div class="rule-icon">🎯</div>
+                        <div class="rule-label">THE PURPOSE TEST</div>
+                        <div class="rule-text">Before sending, ask: "Does this move us toward meeting up?" If not, reconsider sending it.</div>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon">⏰</div>
+                        <div class="rule-label">THE 3-DAY RULE</div>
+                        <div class="rule-text">If you've been texting for 3+ days without setting plans, you're becoming a pen pal. Make the ask.</div>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon">💬</div>
+                        <div class="rule-label">THE 2:1 RATIO</div>
+                        <div class="rule-text">For every 2 playful exchanges, include 1 logistics or date-related message. Keep momentum forward.</div>
+                    </div>
+                </div>
+
+                <div class="mantra-box">
+                    <div class="mantra-text">"Texting is the trailer. The date is the movie. Don't give away the whole film."</div>
+                </div>
+
+                <div class="key-insight">
+                    💡 Core Truth: The best text conversations are short and lead to real-life meetings. Save your best material for when you're together. Text like a busy man with options—because you should be.
+                </div>
+            </div>
+
+            <div class="principle">
+                <div class="principle-header">
+                    <div class="principle-number">2</div>
+                    <h2>Keep It Short, Playful, and High-Value</h2>
+                </div>
+                <div class="principle-content">
+                    <p>Long texts signal over-investment. Walls of text scream "I have nothing better to do than craft messages for you." Pro texters keep messages short, inject personality, and maintain a playful tone that makes her want more—not less. Every message should leave her smiling or intrigued.</p>
+                    
+                    <p>Think of your texts as seasoning, not the meal. A dash of humor, a sprinkle of teasing, a hint of intent. Never the whole plate. Your brevity communicates that you're busy, you're confident, and your time is valuable—all attractive qualities.</p>
+                </div>
+
+                <div class="example-box">
+                    <div class="example-title">MESSAGE LENGTH COMPARISON:</div>
+                    
+                    <div class="convo-thread">
+                        <div class="convo-label">❌ Over-Texting (Kills Attraction)</div>
+                        <div class="msg-row her">
+                            <div class="msg">How was your weekend?</div>
+                        </div>
+                        <div class="msg-row you">
+                            <div class="msg" style="background: #7f1d1d;">It was really good actually! Saturday I went to this new brunch place with some friends, the food was amazing, you would have loved it. Then we went to the park because the weather was so nice. Sunday I mostly just relaxed and watched some Netflix. How was yours? What did you get up to? I was thinking about you actually haha</div>
+                        </div>
+                        <div class="convo-analysis">
+                            <div class="analysis-label">Why This Fails:</div>
+                            <div class="analysis-text">Over-sharing, seeking validation ("thinking about you haha"), multiple questions showing eagerness, wall of text shows too much investment.</div>
+                        </div>
+                    </div>
+
+                    <div class="convo-thread">
+                        <div class="convo-label">✓ Pro Texting (Builds Intrigue)</div>
+                        <div class="msg-row her">
+                            <div class="msg">How was your weekend?</div>
+                        </div>
+                        <div class="msg-row you">
+                            <div class="msg">Solid. Got into some trouble. You?</div>
+                        </div>
+                        <div class="msg-row her">
+                            <div class="msg">Haha trouble? Do I want to know?</div>
+                        </div>
+                        <div class="msg-row you">
+                            <div class="msg">Probably not. I'll tell you Thursday 😏</div>
+                        </div>
+                        <div class="convo-analysis">
+                            <div class="analysis-label">Why This Works:</div>
+                            <div class="analysis-text">Short, creates curiosity, playful, ties to future date, leaves her wanting more. You're interesting without trying hard.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="template-box">
+                    <div class="template-title">HIGH-VALUE TEXT FORMULAS:</div>
+                    <div class="template-item">
+                        <div class="template-label">THE TEASE</div>
+                        <div class="template-text">"Just saw something that reminded me of you. Kind of embarrassing for you actually."</div>
+                    </div>
+                    <div class="template-item">
+                        <div class="template-label">THE CALLBACK</div>
+                        <div class="template-text">"Still can't believe you [funny thing from your date]. Unforgivable."</div>
+                    </div>
+                    <div class="template-item">
+                        <div class="template-label">THE INTRIGUE</div>
+                        <div class="template-text">"I have a theory about you. Might share it when I see you."</div>
+                    </div>
+                    <div class="template-item">
+                        <div class="template-label">THE CONFIDENT ASK</div>
+                        <div class="template-text">"Free Wednesday? There's this spot I want to take you."</div>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <div class="warning-title">⚠️ ATTRACTION KILLERS TO AVOID:</div>
+                    <ul class="warning-list">
+                        <li>Paragraph-length messages (keep it under 2 lines usually)</li>
+                        <li>Multiple texts in a row without response</li>
+                        <li>Excessive emojis or "haha/lol" after everything</li>
+                        <li>"Good morning" texts before you've even dated</li>
+                        <li>Asking multiple questions in one message</li>
+                        <li>Over-explaining or justifying yourself</li>
+                    </ul>
+                </div>
+
+                <div class="key-insight">
+                    💡 Core Truth: Your texts should make her lean in, not lean back. Short + playful + slightly mysterious = she's thinking about you. Long + eager + available = she's not.
+                </div>
+            </div>
+
+            <div class="principle">
+                <div class="principle-header">
+                    <div class="principle-number">3</div>
+                    <h2>Match Her Energy—Then Lead Slightly Above</h2>
+                </div>
+                <div class="principle-content">
+                    <p>One of the biggest texting mistakes is massive energy imbalance. If she sends three words and you send three paragraphs, you've shown your hand—you're way more invested. If she's enthusiastic and you're cold, you kill momentum. The pro move: match her energy, then lead slightly above to keep things moving forward.</p>
+                    
+                    <p>This isn't game-playing—it's calibration. You're reading the room and responding appropriately. When she's warm, be warm back. When she's brief, be brief. But always maintain your frame as the one gently leading toward the meetup.</p>
+                </div>
+
+                <div class="example-box">
+                    <div class="example-title">ENERGY MATCHING IN ACTION:</div>
+                    
+                    <div class="convo-thread">
+                        <div class="convo-label">Scenario 1: She's Low Energy</div>
+                        <div class="msg-row her">
+                            <div class="msg">Hey</div>
+                        </div>
+                        <div class="msg-row you">
+                            <div class="msg" style="background: #7f1d1d;">Hey!! How are you doing?? I was just thinking about you! What are you up to today? 😊</div>
+                        </div>
+                        <p style="color: #ef4444; font-size: 0.9em; margin-top: 10px;">❌ Massive over-investment to a low-effort message</p>
+                    </div>
+
+                    <div class="convo-thread">
+                        <div class="convo-label">✓ Proper Calibration</div>
+                        <div class="msg-row her">
+                            <div class="msg">Hey</div>
+                        </div>
+                        <div class="msg-row you">
+                            <div class="msg">Hey yourself. What's up?</div>
+                        </div>
+                        <div class="msg-row her">
+                            <div class="msg">Not much, just bored at work</div>
+                        </div>
+                        <div class="msg-row you">
+                            <div class="msg">Sounds like you need a rescue mission. Free Thursday?</div>
+                        </div>
+                        <p style="color: #22c55e; font-size: 0.9em; margin-top: 10px;">✓ Matched energy, then pivoted to plans</p>
+                    </div>
+
+                    <div class="convo-thread" style="margin-top: 25px;">
+                        <div class="convo-label">Scenario 2: She's High Energy</div>
+                        <div class="msg-row her">
+                            <div class="msg">OMG that place you recommended was SO good!! The pasta was incredible 😍</div>
+                        </div>
+                        <div class="msg-row you">
+                            <div class="msg" style="background: #7f1d1d;">Cool</div>
+                        </div>
+                        <p style="color: #ef4444; font-size: 0.9em; margin-top: 10px;">❌ Energy mismatch kills her enthusiasm</p>
+                    </div>
+
+                    <div class="convo-thread">
+                        <div class="convo-label">✓ Proper Calibration</div>
+                        <div class="msg-row her">
+                            <div class="msg">OMG that place you recommended was SO good!! The pasta was incredible 😍</div>
+                        </div>
+                        <div class="msg-row you">
+                            <div class="msg">Told you. I have impeccable taste—in restaurants and people 😏</div>
+                        </div>
+                        <div class="msg-row her">
+                            <div class="msg">Haha smooth</div>
+                        </div>
+                        <div class="msg-row you">
+                            <div class="msg">I know a better one for round 2. Saturday?</div>
+                        </div>
+                        <p style="color: #22c55e; font-size: 0.9em; margin-top: 10px;">✓ Matched enthusiasm, added playfulness, moved to plans</p>
+                    </div>
+                </div>
+
+                <div class="rules-grid">
+                    <div class="rule-card">
+                        <div class="rule-icon">📊</div>
+                        <div class="rule-label">LENGTH MATCHING</div>
+                        <div class="rule-text">Her text length ≈ your text length. Never outpace her by more than a sentence or two.</div>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon">⏱️</div>
+                        <div class="rule-label">RESPONSE TIMING</div>
+                        <div class="rule-text">No need to calculate. Reply when you see it and have a moment. Natural, not strategic.</div>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon">🔥</div>
+                        <div class="rule-label">ENTHUSIASM MATCHING</div>
+                        <div class="rule-text">If she's excited, match it. If she's chill, be chill. Then add a small push forward.</div>
+                    </div>
+                </div>
+
+                <div class="key-insight">
+                    💡 Core Truth: Calibration shows social intelligence. You're reading her signals and responding appropriately—not under-reacting or over-reacting. This is attractive because it shows you're tuned in without being desperate.
+                </div>
+            </div>
+
+            <div class="principle">
+                <div class="principle-header">
+                    <div class="principle-number">4</div>
+                    <h2>Be Direct, Decisive, and Unapologetic</h2>
+                </div>
+                <div class="principle-content">
+                    <p>Weak texters hedge everything. "Maybe we could possibly hang out sometime if you're free and want to?" Strong texters are direct. "Thursday, 8pm, that cocktail bar downtown. See you there." One signals uncertainty and low confidence. The other signals a man who knows what he wants and isn't afraid to go for it.</p>
+                    
+                    <p>Directness is attractive because it's rare. Most men are terrified of rejection, so they couch everything in soft language. When you text with clarity and confidence, you stand out. You're showing her you're a man who leads—and that's exactly what she wants.</p>
+                </div>
+
+                <div class="text-comparison">
+                    <div class="weak-text">
+                        <div class="text-title">✗ WEAK & INDIRECT</div>
+                        <div class="message-bubble message-weak">Hey, so I was wondering if maybe you'd want to possibly hang out sometime? No pressure or anything, just if you're free and want to. Let me know what you think? 😅</div>
+                        <p style="color: #ef4444; margin-top: 15px; font-size: 0.9em;">→ Multiple hedges, seeking permission, apologetic tone</p>
+                        <div class="message-bubble message-weak" style="margin-top: 15px;">Would you maybe want to get dinner? Or we could do something else if you prefer? Whatever works for you really</div>
+                        <p style="color: #ef4444; margin-top: 15px; font-size: 0.9em;">→ No plan, no leadership, making her decide everything</p>
+                    </div>
+                    <div class="strong-text">
+                        <div class="text-title">✓ DIRECT & DECISIVE</div>
+                        <div class="message-bubble message-strong">Thursday, 8pm—there's a great speakeasy I want to show you. You in?</div>
+                        <p style="color: #22c55e; margin-top: 15px; font-size: 0.9em;">→ Specific plan, confident tone, simple yes/no needed</p>
+                        <div class="message-bubble message-strong" style="margin-top: 15px;">Picking you up at 7. Wear something you can move in—we're doing something fun.</div>
+                        <p style="color: #22c55e; margin-top: 15px; font-size: 0.9em;">→ Takes charge, creates intrigue, shows leadership</p>
+                    </div>
+                </div>
+
+                <div class="template-box">
+                    <div class="template-title">DIRECT TEXTING TEMPLATES:</div>
+                    <div class="template-item">
+                        <div class="template-label">ASKING HER OUT</div>
+                        <div class="template-text">"Friday night. I'm taking you to [place]. 8pm work?"</div>
+                    </div>
+                    <div class="template-item">
+                        <div class="template-label">AFTER GETTING HER NUMBER</div>
+                        <div class="template-text">"Hey, it's [name] from [where you met]. Let's grab drinks this week."</div>
+                    </div>
+                    <div class="template-item">
+                        <div class="template-label">FOLLOWING UP POST-DATE</div>
+                        <div class="template-text">"Had fun tonight. We're doing that again soon."</div>
+                    </div>
+                    <div class="template-item">
+                        <div class="template-label">CONFIRMING PLANS</div>
+                        <div class="template-text">"We're still on for tomorrow. See you at 8."</div>
+                    </div>
+                    <div class="template-item">
+                        <div class="template-label">EXPRESSING INTEREST</div>
+                        <div class="template-text">"I like you. Let's see where this goes."</div>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <div class="warning-title">⚠️ WORDS THAT KILL CONFIDENCE:</div>
+                    <ul class="warning-list">
+                        <li>"Maybe we could..." → "Let's..."</li>
+                        <li>"Would you want to possibly..." → "I'm thinking..."</li>
+                        <li>"If you're not busy..." → "Friday at 8."</li>
+                        <li>"Sorry to bother you but..." → [Delete entirely]</li>
+                        <li>"Just checking if..." → [Delete entirely]</li>
+                        <li>"No pressure but..." → [Delete entirely]</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <div class="example-title">THE CONFIDENT PIVOT:</div>
+                    <div class="convo-thread">
+                        <div class="convo-label">When She's Vague</div>
+                        <div class="msg-row you">
+                            <div class="msg">Let's get drinks Thursday.</div>
+                        </div>
+                        <div class="msg-row her">
+                            <div class="msg">Maybe! I'll let you know</div>
+                        </div>
+                        <div class="msg-row you">
+                            <div class="msg">Sounds good. I'm going either way—more fun if you're there.</div>
+                        </div>
+                        <div class="convo-analysis">
+                            <div class="analysis-label">Why This Works:</div>
+                            <div class="analysis-text">You're not waiting around for her decision. You have plans regardless. No pressure, no neediness—just a man with a life who's making an offer.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mantra-box">
+                    <div class="mantra-text">"I state what I want clearly. I don't apologize for having intentions. I lead."</div>
+                </div>
+
+                <div class="key-insight">
+                    💡 Core Truth: Clarity is confidence. Hedging is fear. Text like a man who knows what he wants and isn't afraid to hear no. Ironically, this directness gets you far more yeses.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="final-message">Text Less. Mean More. Meet Up.</div>
+            <p class="footer-text">
+                Pro texting isn't complicated. Use texts to set up dates, not replace them. Keep messages short, playful, and intriguing. Match her energy and lead slightly forward. Be direct and unapologetic about your interest. That's it. No elaborate timing strategies, no manipulation tactics—just confident, purposeful communication from a man with better things to do than stare at his phone. Master these four principles and watch your conversations turn into dates, not dead ends.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
